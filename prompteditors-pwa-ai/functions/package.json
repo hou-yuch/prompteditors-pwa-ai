@@ -1,0 +1,16 @@
+{
+  "name": "prompteditors-pwa-ai-functions",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "scripts": {
+    "serve": "firebase emulators:start --only functions,hosting",
+    "test": "node tests/ai-split.test.mjs"
+  },
+  "dependencies": {
+    "firebase-functions": "^5.1.1"
+  }
+}

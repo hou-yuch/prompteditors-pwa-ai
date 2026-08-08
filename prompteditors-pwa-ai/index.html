@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f6f78">
+  <title>PromptEditors Mobile</title>
+  <link rel="manifest" href="manifest.json?v=20260713b">
+  <link rel="stylesheet" href="styles.css?v=20260713b">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="app-header"><div><h1>PromptEditors</h1><p>離線提示詞模擬器</p></div><button id="installBtn" class="icon-btn" hidden>安裝</button></header>
+  <main class="app-shell">
+    <section class="toolbar"><label><span>主類別</span><select id="categorySelect"></select></label><label><span>具體情境</span><select id="scenarioSelect"></select></label></section>
+    <nav id="moduleTabs" class="tabs"></nav>
+    <section class="module-panel"><div class="panel-head"><h2 id="moduleTitle">角色</h2><button id="selectAllBtn" type="button">全選/取消</button></div><div id="moduleItems" class="module-items"></div></section>
+    <section class="preview-panel"><div class="panel-head"><h2>綜合預覽區</h2><button id="buildBtn" type="button">重新組合</button></div><textarea id="promptPreview" spellcheck="false" placeholder="勾選提示詞後會在此組合，也可直接手動修訂。"></textarea></section>
+    <section class="actions"><button id="copyBtn" type="button">複製</button><button id="semiAutoBtn" type="button">半自動</button><button id="personalBtn" type="button">個人化</button><button id="maintenanceBtn" type="button">設定維護</button><button id="ioBtn" type="button">匯入匯出</button><button id="resetBtn" type="button">清空</button></section>
+  </main>
+  <dialog id="personalDialog" class="dialog"><form method="dialog"><header class="dialog-head"><h2>個人化提示詞庫</h2><button value="close" class="close-btn">×</button></header><label class="full-label"><span>儲存標題</span><input id="personalTitle" type="text"></label><div class="dialog-actions"><button id="savePersonalBtn" type="button">儲存目前預覽</button><button id="loadPersonalBtn" type="button">載入選取</button><button id="deletePersonalBtn" type="button">刪除選取</button></div><select id="personalList" size="8" class="saved-list"></select><textarea id="personalDetail" class="detail-box" readonly></textarea></form></dialog>
+  <dialog id="maintenanceDialog" class="dialog"><form method="dialog"><header class="dialog-head"><h2>設定維護</h2><button value="close" class="close-btn">×</button></header><label class="full-label"><span>JSON 情境 Key</span><input id="maintKey" type="text"></label><label class="full-label"><span>維護模組</span><select id="maintModule"></select></label><select id="maintList" size="7" class="saved-list"></select><textarea id="maintText" class="detail-box"></textarea><div class="dialog-actions"><button id="addMaintBtn" type="button">新增</button><button id="updateMaintBtn" type="button">更新</button><button id="deleteMaintBtn" type="button">刪除</button><button id="applyMaintBtn" type="button">套用並模擬</button></div></form></dialog>
+  <dialog id="ioDialog" class="dialog"><form method="dialog"><header class="dialog-head"><h2>匯入 / 匯出</h2><button value="close" class="close-btn">×</button></header><p class="note">手機瀏覽器無法直接改寫原始 JSON 檔；請用匯出備份，再於其他裝置管理檔案。</p><div class="dialog-actions"><button id="exportScenarioBtn" type="button">匯出情境設定</button><button id="exportPersonalBtn" type="button">匯出個人化</button></div><label class="full-label"><span>匯入 JSON</span><input id="importFile" type="file" accept="application/json,.json"></label><div class="dialog-actions"><button id="importScenarioBtn" type="button">匯入情境設定</button><button id="importPersonalBtn" type="button">匯入個人化</button></div></form></dialog>
+  <dialog id="semiAutoDialog" class="dialog wide-dialog"><form method="dialog"><header class="dialog-head"><h2>半自動 JSON 產生器</h2><button value="close" class="close-btn">×</button></header><label class="full-label"><span>貼上原始提示詞</span><textarea id="semiSource" class="detail-box" placeholder="貼上既有提示詞，系統會用關鍵字初步猜測類別、情境，並自動拆入八大模組。"></textarea></label><div class="dialog-actions"><button id="semiAiSplitBtn" type="button">AI 自動拆解</button><button id="semiGuessBtn" type="button">關鍵字拆解</button><button id="semiBuildBtn" type="button">產出 JSON</button></div><div class="dialog-actions"><button id="semiUseCurrentBtn" type="button">帶入目前情境</button><button id="semiImportModulesBtn" type="button">匯入 AI 模組 JSON</button></div><label class="full-label"><span>AI 模組 JSON 檔</span><input id="semiImportModulesFile" type="file" accept="application/json,.json"></label><p id="semiGuessNote" class="note">尚未猜測。</p><section class="toolbar"><label><span>手動選類別</span><select id="semiCategorySelect"></select></label><label><span>手動選情境</span><select id="semiScenarioSelect"></select></label></section><label class="full-label"><span>JSON 情境 Key</span><input id="semiJsonKey" type="text" placeholder="例如：拒絕信|道歉信"></label><section id="semiModuleEditors" class="module-editor-grid"></section><label class="full-label"><span>合法 JSON 輸出</span><textarea id="semiJsonOutput" class="detail-box json-output" readonly></textarea></label><div class="dialog-actions"><button id="semiCopyJsonBtn" type="button">複製 JSON</button><button id="semiApplyJsonBtn" type="button">套用到維護資料</button><button id="semiClearBtn" type="button">清空拆解</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="semi-auto-core.js?v=20260713b" defer></script>
+  <script src="app.js?v=20260713b" defer></script>
+  <script src="semi-auto-ui.js?v=20260713b" defer></script>
+  <script src="ai-split-ui.js?v=20260713b" defer></script>
+  <script src="manual-module-import-ui.js?v=20260713b" defer></script>
+  <script src="manual-ai-workflow-ui.js?v=20260713b" defer></script>
+</body>
+</html>

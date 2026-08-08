@@ -1,0 +1,29 @@
+# Secrets and credentials
+*.env
+.env
+**/fb-key.json
+**/*service-account*.json
+**/*secret*.json
+
+# Firebase local cache and debug logs
+**/.firebase/
+firebase-debug.log*
+*.log
+
+# Dependencies and caches
+**/node_modules/
+**/.npm/
+**/.cache/
+
+# Local runtime
+**/pids/
+*.pid
+*.pid.lock
+
+# Generated deployment artifact
+dist/
+
+# OS/editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store

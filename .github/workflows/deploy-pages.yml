@@ -1,0 +1,75 @@
+name: Deploy PromptEditors PWA to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run PWA tests
+        working-directory: prompteditors-pwa-ai
+        run: |
+          node tests/semi-auto-core.test.mjs
+          node tests/app-boot-failure.test.mjs
+
+      - name: Prepare Pages artifact
+        shell: bash
+        run: |
+          rm -rf dist
+          mkdir -p dist
+          cp prompteditors-pwa-ai/index.html dist/
+          cp prompteditors-pwa-ai/app.js dist/
+          cp prompteditors-pwa-ai/styles.css dist/
+          cp prompteditors-pwa-ai/sw.js dist/
+          cp prompteditors-pwa-ai/manifest.json dist/
+          cp prompteditors-pwa-ai/icon.svg dist/
+          cp prompteditors-pwa-ai/semi-auto-core.js dist/
+          cp prompteditors-pwa-ai/semi-auto-ui.js dist/
+          cp prompteditors-pwa-ai/ai-split-ui.js dist/
+          cp prompteditors-pwa-ai/manual-module-import-ui.js dist/
+          cp prompteditors-pwa-ai/manual-ai-workflow-ui.js dist/
+          mkdir -p dist/data
+          cp prompteditors-pwa-ai/data/prompt-data.json dist/data/
+          cp prompteditors-pwa-ai/data/Scenario-Intent-Config.json dist/data/
+          cp prompteditors-pwa-ai/data/scenario-intent-config.json dist/data/
+          cp prompteditors-pwa-ai/data/personal-prompt-store.json dist/data/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: test-and-build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
