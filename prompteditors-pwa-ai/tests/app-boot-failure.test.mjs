@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
 import vm from "node:vm";
+import { fileURLToPath } from "node:url";
 
-const root = path.resolve("D:/prompteditors-pwa-ai-redesign/prompteditors-pwa-ai");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 class StubEl {
   constructor(id, listeners) {
