@@ -56,7 +56,6 @@ GitHub Pages 應部署下列靜態網站必要檔：
 - `manual-ai-workflow-ui.js`
 - `data/prompt-data.json`
 - `data/Scenario-Intent-Config.json`
-- `data/scenario-intent-config.json`
 - `data/personal-prompt-store.json`
 
 不部署：

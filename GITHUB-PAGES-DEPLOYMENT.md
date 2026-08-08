@@ -31,7 +31,6 @@ manual-module-import-ui.js
 manual-ai-workflow-ui.js
 data/prompt-data.json
 data/Scenario-Intent-Config.json
-data/scenario-intent-config.json
 data/personal-prompt-store.json
 ```
 

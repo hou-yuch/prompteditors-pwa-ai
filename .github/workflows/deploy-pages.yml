@@ -52,7 +52,6 @@ jobs:
           mkdir -p dist/data
           cp prompteditors-pwa-ai/data/prompt-data.json dist/data/
           cp prompteditors-pwa-ai/data/Scenario-Intent-Config.json dist/data/
-          cp prompteditors-pwa-ai/data/scenario-intent-config.json dist/data/
           cp prompteditors-pwa-ai/data/personal-prompt-store.json dist/data/
 
       - name: Setup Pages

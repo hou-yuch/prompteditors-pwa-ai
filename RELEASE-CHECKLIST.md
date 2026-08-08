@@ -8,7 +8,7 @@
 - [ ] 已確認 `firebase.json` ignore 規則正確。
 - [ ] 已確認 `app.js` 讀取正確資料檔。
 - [ ] 已確認 `data/Scenario-Intent-Config.json` 存在。
-- [ ] 已確認 `data/scenario-intent-config.json` 若保留，內容與大寫檔同步。
+- [ ] 已確認 `app.js` 讀取 `data/Scenario-Intent-Config.json`，且該檔案存在。
 - [ ] 已更新 `sw.js` cache 版本。
 - [ ] 已確認 `index.html` 靜態資源版本參數需要時已更新。
 - [ ] 已確認 `firebase.json` headers 保留 no-cache 設定。
